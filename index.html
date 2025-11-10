@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Transtect Infusible Dose Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --accent: #2b6cb0;
+      --accent-soft: rgba(43,108,176,0.1);
+      --text: #1a202c;
+      --muted: #4a5568;
+      --radius-lg: 16px;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #edf2f7 0%, #f7fafc 40%, #ffffff 100%);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      color: var(--text);
+    }
+    .app {
+      background: var(--card);
+      width: min(900px, 100%);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.09);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      padding: 2.2rem;
+    }
+    @media (max-width: 840px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      transition: border 0.2s ease;
+    }
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 1rem;
+    }
+    .results {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(15,23,42,0.03);
+      display: grid;
+      gap: 0.75rem;
+    }
+    .result-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,0.02);
+      padding: 0.8rem 0.9rem 0.7rem;
+    }
+    .result-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .result-sub {
+      color: #64748b;
+      font-size: 0.75rem;
+    }
+    .result-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0.3rem;
+    }
+    .warning {
+      background: #fff7e6;
+      border: 1px solid #ffe2a8;
+      color: #744210;
+      border-radius: 12px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.78rem;
+    }
+    .side {
+      background: radial-gradient(circle at top, rgba(43,108,176,0.14) 0%, rgba(43,108,176,0) 50%), #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(43,108,176,0.08);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .small-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #4a5568;
+      margin-bottom: 0.1rem;
+    }
+    ul {
+      margin: 0.3rem 0 0 1rem;
+      padding: 0;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    footer {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      margin-top: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div>
+      <h1>Transtect Infusible Calculator</h1>
+      <p class="subtitle">Enter DBH and pick the insect. This will calculate label-style low and high product doses and match water 1:1.</p>
+
+      <div class="field" style="margin-top: 1.3rem;">
+        <label for="dbh">DBH (inches)</label>
+        <input id="dbh" type="number" min="0" step="0.1" placeholder="e.g. 14" />
+      </div>
+
+      <div class="field">
+        <label for="pest">Pest group</label>
+        <select id="pest">
+          <option value="">-- select pest --</option>
+          <option>Adelgids</option>
+          <option>Aphids</option>
+          <option>Asian longhorned beetle</option>
+          <option>Bagworms (suppression)</option>
+          <option>Flatheaded borer</option>
+          <option>Froghopper</option>
+          <option>Galls</option>
+          <option>Glassy-winged sharpshooter</option>
+          <option>Japanese beetle (adults)</option>
+          <option>Lacebugs</option>
+          <option>Leaf beetle</option>
+          <option>Leafhoppers</option>
+          <option>Leafminers</option>
+          <option>Mealybugs</option>
+          <option>Pine tip moth larvae (suppression)</option>
+          <option>Plant bug</option>
+          <option>Plant hopper</option>
+          <option>Psyllids</option>
+          <option>Root weevils</option>
+          <option>Roundheaded borers</option>
+          <option>Royal palm bugs</option>
+          <option>Sawfly larvae</option>
+          <option>Scale insects (soft and armored)</option>
+          <option>Spotted lanternfly</option>
+          <option>Stink bug</option>
+          <option>Thrips</option>
+          <option>Treehopper</option>
+          <option>Whiteflies</option>
+        </select>
+      </div>
+
+      <p class="pill">1:1 product : water assumption</p>
+
+      <div class="results" id="results">
+        <div class="warning" id="warn">Enter DBH ≥ 2" to calculate dose.</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div>
+        <div class="small-title">How it’s calculated</div>
+        <ul>
+          <li>Low dose = 1 ml per DBH inch</li>
+          <li>High dose:
+            <ul>
+              <li>2–10" → 2 ml/in</li>
+              <li>10–36" → 3 ml/in</li>
+              <li>36"+ → 4 ml/in</li>
+            </ul>
+          </li>
+          <li>Hard pests (ALB, flatheaded, roundheaded, SLF, scales) → 4 ml/in</li>
+          <li>Water = product (1:1)</li>
+        </ul>
+      </div>
+      <footer>
+        This tool is for field estimates. Always follow the most current product label for your state.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const dbhInput = document.getElementById('dbh');
+    const pestSelect = document.getElementById('pest');
+    const resultsBox = document.getElementById('results');
+
+    const hardPests = [
+      "Asian longhorned beetle",
+      "Flatheaded borer",
+      "Roundheaded borers",
+      "Spotted lanternfly",
+      "Scale insects (soft and armored)"
+    ];
+
+    function calc() {
+      const dbh = parseFloat(dbhInput.value);
+      const pest = pestSelect.value;
+
+      if (isNaN(dbh) || dbh < 2) {
+        resultsBox.innerHTML = '<div class="warning">DBH too small for injection or missing. Enter DBH ≥ 2".</div>';
+        return;
+      }
+
+      const lowProduct = dbh * 1;
+      const lowWater = lowProduct;
+
+      let highProduct;
+      if (hardPests.includes(pest)) {
+        highProduct = dbh * 4;
+      } else if (dbh <= 10) {
+        highProduct = dbh * 2;
+      } else if (dbh <= 36) {
+        highProduct = dbh * 3;
+      } else {
+        highProduct = dbh * 4;
+      }
+      const highWater = highProduct;
+
+      resultsBox.innerHTML = `
+        <div class="result-card">
+          <div class="result-title">
+            <span>Low dose</span>
+            <span class="result-sub">1 ml/in + 1:1 water</span>
+          </div>
+          <div class="result-value">${lowProduct.toFixed(1)} ml product</div>
+          <div class="result-sub">+ ${lowWater.toFixed(1)} ml water → ${(lowProduct + lowWater).toFixed(1)} ml total</div>
+        </div>
+        <div class="result-card">
+          <div class="result-title">
+            <span>High dose</span>
+            <span class="result-sub">${hardPests.includes(pest) ? 'Hard pest → 4 ml/in' : 'DBH-based upper label'}</span>
+          </div>
+          <div class="result-value">${highProduct.toFixed(1)} ml product</div>
+          <div class="result-sub">+ ${highWater.toFixed(1)} ml water → ${(highProduct + highWater).toFixed(1)} ml total</div>
+        </div>
+        <div class="result-card">
+          <div class="result-title">
+            <span>Selected pest</span>
+          </div>
+          <div class="result-sub">${pest || '—'}</div>
+        </div>
+      `;
+    }
+
+    dbhInput.addEventListener('input', calc);
+    pestSelect.addEventListener('change', calc);
+  </script>
+</body>
+</html>
